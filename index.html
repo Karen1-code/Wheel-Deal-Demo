@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel Deal Storage Model</title>
+<meta name="claude:search" content="An interactive 3D model of a full-size wheelchair with a button-operated storage box that rotates 90 degrees from behind the backrest and slides forward to the user's side. Drag to spin the chair, press Open storage to run the motion, scrub it with a slider, switch sides, change the box colour and show labelled parts. Dark blue studio look, like a product configurator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+  <section class="stage" id="fig">
+    <canvas id="cv" aria-label="3D model of a wheelchair with a storage box that rotates and slides to the user’s side"></canvas>
+
+    <header class="title">
+      <p class="team">The Wheel Deal</p>
+      <h1>Storage that comes to you</h1>
+    </header>
+
+    <ol class="status" id="status" aria-live="polite">
+      <li data-s="0" class="on">Stowed</li>
+      <li data-s="1">Rotating</li>
+      <li data-s="2">Sliding</li>
+      <li data-s="3">Ready</li>
+    </ol>
+
+    <p class="hint" id="hint">Drag to spin · scroll or pinch to zoom</p>
+
+    <div class="bar">
+      <button class="go" id="go"><span class="dot"></span><span id="goTxt">Open storage</span></button>
+
+      <div class="seg" role="group" aria-label="Camera view">
+        <button data-v="three" aria-pressed="true">Showroom</button>
+        <button data-v="side" aria-pressed="false">Side</button>
+        <button data-v="back" aria-pressed="false">Behind</button>
+        <button data-v="user" aria-pressed="false">From seat</button>
+      </div>
+
+      <button class="more" id="moreBtn" aria-expanded="false" aria-controls="opts">Options</button>
+
+      <div class="opts" id="opts" hidden>
+        <div class="row"><span>Mount</span>
+          <div class="seg small" role="group" aria-label="Mount side">
+            <button data-side="1" aria-pressed="true">Right</button>
+            <button data-side="-1" aria-pressed="false">Left</button>
+          </div>
+        </div>
+        <div class="row"><span>Box colour</span>
+          <div class="sws">
+            <button class="sw" data-c="#6b46c1" style="--c:#6b46c1" aria-label="Purple, like the prototype" aria-pressed="true"></button>
+            <button class="sw" data-c="#2b3340" style="--c:#2b3340" aria-label="Graphite" aria-pressed="false"></button>
+            <button class="sw" data-c="#1f6fd1" style="--c:#1f6fd1" aria-label="Blue" aria-pressed="false"></button>
+            <button class="sw" data-c="#d1453b" style="--c:#d1453b" aria-label="Red" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="row"><span>Part labels</span><button class="tog" id="lblBtn" aria-pressed="false"><i></i></button></div>
+        <div class="row"><span>Turntable spin</span><button class="tog" id="spinBtn" aria-pressed="true"><i></i></button></div>
+        <label class="row scrub"><span>Scrub motion</span><input type="range" id="pr" min="0" max="1000" value="0"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <p class="lead">Press one button. The box turns 90° off the back of the chair, then slides forward to sit beside you.</p>
+    <div class="plist" id="plist"></div>
+    <p class="note">Concept model based on our 3D-printed prototype. Proportions are approximate; materials and dimensions are not final. Space bar also opens and closes the storage.</p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
